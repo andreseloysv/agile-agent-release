@@ -15,9 +15,24 @@ The Jira integration powers ticket review, story generation, and sprint automati
 
 ## Setup
 
-1. Go to **Settings** → set:
-   - `JIRA_TOKEN` — your Jira API bearer token
-   - `JIRA_DOMAIN` — your Jira URL (e.g., `https://jira.example.com/`)
+### Sign in with your browser (recommended)
+
+There is nothing to configure. The first time Jira is needed, for example when you ask Copilot about a ticket, a browser window opens:
+
+1. If Agile Agent does not know your Jira yet, enter its address (for example `https://jira.example.com`). A link to any Jira page works too.
+2. Sign in as usual.
+
+Agile Agent then creates a personal access token named `Agile Agent (<your computer>)` in your Jira profile, valid for 90 days, and saves it on this computer. The window closes by itself and your request continues. When the token expires or is revoked, the window opens again.
+
+You can revoke the token at any time in your Jira profile under **Personal Access Tokens**. You can also start the sign-in from **Settings → Jira → Sign in with browser**, or by asking Copilot to run `jira_login`.
+
+This works with Jira Data Center and Server 8.14 or later. Browser sign-in needs Microsoft Edge, Google Chrome, Chromium or Brave on the computer that runs Agile Agent. It can be switched off with the environment variable `AGILE_AGENT_BROWSER_SIGN_IN=0`.
+
+### Or enter a token yourself
+
+Go to **Settings → Jira** and set:
+- `JIRA_DOMAIN` — your Jira URL (e.g., `https://jira.example.com`)
+- `JIRA_TOKEN` — a personal access token from your Jira profile
 
 ## Available Tools
 
@@ -25,8 +40,10 @@ The Jira integration powers ticket review, story generation, and sprint automati
 |------|-------------|
 | `fetch_jira_ticket` | Get full ticket details by key |
 | `fetch_jira_ticket_tree` | Traverse the complete ticket hierarchy |
-| `jira_search` | Search tickets via JQL queries |
-| `jira_write` | Update tickets (add comments, change status, set story points) |
+| `search_jira_jql` | Search tickets via JQL queries |
+| `find_jira_user_comments` | Find the most recent comments a person wrote ("when did Maria last comment?") |
+| `add_jira_comment`, `transition_jira_ticket`, `create_jira_subtask` | Add comments, change status, create sub-tasks |
+| `jira_login` | Open the browser sign-in, for example to switch accounts |
 
 ## Example Prompts
 

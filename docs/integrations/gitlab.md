@@ -16,14 +16,26 @@ GitLab is the primary code platform integration. Once configured, the agent can:
 
 ## Setup
 
-1. Go to **Settings** → set `GITLAB_API_KEY` to your Personal Access Token
-2. In your project configuration, set **GitLab Project** to the full URL:
+1. In your project configuration, set **GitLab Project** to the full URL:
    ```
    https://gitlab.com/my-group/my-project
    ```
    The base URL and project path are auto-parsed.
+2. Sign in, in one of the two ways below.
 
-### Required Token Scopes
+### Sign in with your browser (recommended)
+
+The first time GitLab is needed, a browser window opens on your GitLab's sign-in page. If Agile Agent does not know your GitLab yet, it first asks for its address (for example `https://gitlab.com`; a link to a project or merge request works too). Sign in as usual.
+
+Agile Agent then creates a personal access token named `Agile Agent (<your computer>)` with the `api` scope in your GitLab account, valid for 90 days, and saves it on this computer. The window closes by itself and your request continues. When the token expires or is revoked, the window opens again.
+
+You can revoke the token at any time in GitLab under **User settings → Access tokens**. You can also start the sign-in from **Settings → GitLab → Sign in with browser**, or by asking Copilot to run `gitlab_login`.
+
+This works with gitlab.com and self-managed GitLab. Browser sign-in needs Microsoft Edge, Google Chrome, Chromium or Brave on the computer that runs Agile Agent. It can be switched off with the environment variable `AGILE_AGENT_BROWSER_SIGN_IN=0`.
+
+### Or enter a token yourself
+
+Go to **Settings → GitLab** and set `GITLAB_TOKEN` to a personal access token (and `GITLAB_URL` if your GitLab is not gitlab.com).
 
 | Scope | Required For |
 |-------|-------------|
@@ -34,12 +46,13 @@ GitLab is the primary code platform integration. Once configured, the agent can:
 
 | Tool | What It Does |
 |------|-------------|
-| `gitlab_search` | Full-text search across repository code |
-| `gitlab_file` | Read a specific file from any branch |
-| `gitlab_diff` | Get the diff of a Merge Request |
-| `gitlab_mr` | Get MR metadata (title, reviewers, status) |
-| `gitlab_comment` | Post inline or general comments on MRs |
-| `gitlab_write` | Create or update files in a branch |
+| `search_gitlab` | Full-text search across repository code |
+| `get_gitlab_file` | Read a specific file from any branch |
+| `get_mr_diff` | Get the diff of a Merge Request |
+| `find_merge_request` | Get MR metadata (title, branches, status) |
+| `post_mr_comment` | Post inline or general comments on MRs |
+| `create_branch`, `commit_files`, `create_merge_request` | Create branches, commit files and open Merge Requests |
+| `gitlab_login` | Open the browser sign-in, for example to switch accounts |
 
 ## URL Auto-Parsing
 
